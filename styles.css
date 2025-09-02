@@ -1,93 +1,149 @@
-/* 1. ضبط عام للصفحة */
+/* --- الخلفية --- */
 body {
-  font-family: "Tahoma", sans-serif;
-  margin: 0;
-  padding: 0;
-  background: #eeeeee;
-  color: #333;
-  direction: rtl; /* الكتابة من اليمين */
+    margin: 0;
+    padding: 0;
+    font-family: Tahoma, sans-serif;
+    color: #333;
+    background: url("img/background.svg") no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
 }
 
-/* 2. تنسيق الـ header */
+/* طبقة شفافة فوق الخلفية */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0.2;
+    z-index: -1;
+}
+
+/* --- الهيدر --- */
 header {
-  background: #4caf50;
-  
-  color: rgb(251, 247, 247);
-  padding: 15px;
-  text-align: center;
+    background: rgba(76, 175, 80, 0.9);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 10px 0;
+}
+
+header img.logo {
+    width: 100px;
+    margin-bottom: 10px;
 }
 
 header nav ul {
-
-
-  list-style: none; /* إزالة النقاط من القائمة */
-  padding: 0;
-  margin: 14px 0 0 0;
-  display: flex;
-  justify-content: center;
-  gap: 20px;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 header nav a {
-  color: rgb(245, 238, 238);
-  text-decoration: none;
-  font-weight: color: rgb(251, 247, 247);;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 header nav a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
-/* 3. قسم المنتجات */
+/* --- المنتجات --- */
 .products {
-  padding: 20px;
-  text-align: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
 }
 
 .product {
-  background: white;
-  padding: 15px;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  display: inline-block;
-  width: 200px;
+    display: inline-block;
+    background: white;
+    width: 220px;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    vertical-align: top;
+    transition: transform 0.2s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
 }
 
 .product img {
-  width: 100%;
-  border-radius: 5px;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.product p, .product span {
+    margin: 5px 0;
+    font-size: 16px;
 }
 
 .product button {
-  margin-top: 10px;
-  padding: 10px;
-  background: #4caf50;
-  border: none;
-  color: white;
-  border-radius: 5px;
-  cursor: pointer;
+    margin-top: 10px;
+    padding: 10px;
+    background: #4caf50;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
 }
 
 .product button:hover {
-  background: #388e3c;
+    background: #388e3c;
 }
 
-/* 4. الفوتر */
+/* --- زر التواصل للشراء --- */
+#checkout {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 20px;
+    background: #ff5722;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#checkout:hover {
+    background: #e64a19;
+}
+
+/* --- الفوتر --- */
 footer {
-  background: #333;
-  color: white;
-  text-align: center;
-  padding: 15px;
-  margin-top: 20px;
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
 }
 
 .categories {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 10px;
 }
 
 .cat {
-  text-align: center;
+    text-align: center;
 }
+

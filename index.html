@@ -3,33 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجري</title>
+    <title>متجري الإلكتروني</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<!-- الهيدر -->
 <header>
-    <h1>مرحبا بك في متجري</h1>
+    <img src="img/logo.svg" alt="لوجو الموقع" class="logo">
+    <h1>مرحبا بك في حسامي الإلكتروني</h1>
     <nav>
         <ul>
-            <li><a href="#">التواصل</a></li>
-            <li><a href="#">واتس</a></li>
+            <li><a href="https://www.instagram.com/r.rz_">انستا</a></li>
+            <li><a href="https://www.instagram.com/simo8900827">انستا2</a></li>
+            <li><a href="http://wa.me/+967774744220">واتس</a></li>
+            <li><a href="http://wa.me/+967777089085">واتس2</a></li>
         </ul>
     </nav>
 </header>
 
+<!-- قسم المنتجات -->
 <section class="products">
     <h2>المنتجات</h2>
+
     <div class="product">
-        <img src="img/app.png" alt="منتج1">
-        <h3>منتج1</h3>
-        <p>كورس التداول</p>
-        <span>السعر: 10$</span>
-        <button>اضف إلى السلة</button>
+        <img src="img/n2.jpg" alt="ساعه">
+        <p class="title">ساعه</p>
+        <span class="price">10$</span>
+        <p class="desc">ساعه + سماعه هديه</p>
+        <button class="add-to-cart">اضف إلى السلة</button>
     </div>
+
+    <div class="product">
+        <img src="img/n3.jpg" alt="سماعه راس">
+        <p class="title">سماعه راس</p>
+        <span class="price">4$</span>
+        <p class="desc">سماعه راس كبيره</p>
+        <button class="add-to-cart">اضف إلى السلة</button>
+    </div>
+
+    <div class="product">
+        <img src="img/n4.jpg" alt="سماعه اذن صغير">
+        <p class="title">سماعه اذن صغير</p>
+        <span class="price">6$</span>
+        <p class="desc">سماعه اذن خازن</p>
+        <button class="add-to-cart">اضف إلى السلة</button>
+    </div>
+
+    <div class="product">
+        <img src="img/n3.jpg" alt="ساعه + غلاف s25">
+        <p class="title">ساعه + غلاف s25</p>
+        <span class="price">15$</span>
+        <p class="desc">ساعه + غلاف s25 لون اسود مميز</p>
+        <button class="add-to-cart">اضف إلى السلة</button>
+    </div>
+
 </section>
 
+<!-- زر التواصل للشراء -->
+<button id="checkout">تواصل للشراء</button>
+
+<!-- الفوتر -->
 <footer>
-    <p>جميع الحقوق محفوظة 2025</p>
+    <p>جميع الحقوق محفوظة 2025 للمهندس محمد الفضلي</p>
     <section class="categories">
         <div class="cat">
             <span>🏠</span>
@@ -45,5 +81,43 @@
         </div>
     </section>
 </footer>
+
+<!-- سكريبت السلة -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const cart = [];
+
+    const addButtons = document.querySelectorAll('.add-to-cart');
+    addButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const product = btn.parentElement;
+            const title = product.querySelector('.title').innerText;
+            const price = product.querySelector('.price').innerText;
+            const desc = product.querySelector('.desc').innerText;
+
+            cart.push({title, price, desc});
+            alert(`${title} أضيف إلى السلة!`);
+        });
+    });
+
+    const checkoutBtn = document.getElementById('checkout');
+    checkoutBtn.addEventListener('click', () => {
+        if(cart.length === 0){
+            alert("السلة فارغة!");
+            return;
+        }
+
+        let message = "تفاصيل الطلب:%0A";
+        cart.forEach((item, i) => {
+            message += `${i+1}- ${item.title} - ${item.price} - ${item.desc}%0A`;
+        });
+
+        const adminNumber = "+967774744220"; // رقم الإدارة
+        const url = `https://wa.me/${adminNumber}?text=${message}`;
+        window.open(url, "_blank");
+    });
+});
+</script>
+
 </body>
 </html>
